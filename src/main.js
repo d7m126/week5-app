@@ -30,28 +30,24 @@ const k = kaplay(
 // loadSprite("22", "src/assets/puzzle_piece-22.png");
 // loadSprite("23", "src/assets/puzzle_piece-23.png");
 // loadSprite("0", "src/assets/puzzle_piece-0.png");
-loadSprite("background", "src/assets/Group 1-2.png")
 add([])
 // bg layer
 layers(["bg","ui"], "ui");
 
-// bg layer
+scene("start", ()=> {
 add([
     rect(width(), height()),
     layer("bg"),
-    color(rgb(166, 154, 171)),
-    // opacity(0.5)
-]).add([text("BG")]);
+    color(rgb(0, 0, 0)),
+     opacity(0.3)
+])
+
+// bg layer
+
 
 
 // ui layer
-add([
-    pos(center()),
-    rect(width() / 2, height() / 2),
-    anchor("center"),
-    layer("ui"),
-    color(rgb(186, 160, 199)),
-]).add([ sprite("background"), anchor("center"), scale(0.4)]);
+
 
 
 
@@ -169,6 +165,8 @@ const posarray = [
   {num : 1023, x : 917 , y : 383},
   {num : 1024, x : 940 , y : 508},
 ]
+
+let completedp = 1;
 for (let i = 1; i <= 24; i++) {
     loadSprite(`${i}`, `src/assets/puzzle_piece-${i}.png`);
 
@@ -178,30 +176,26 @@ for (let i = 1; i <= 24; i++) {
         k.scale(0.4),
         
         k.pos(posarray[i-1].x,posarray[i-1].y),
-        
-        
-        drag(),
        area({ cursor: "pointer" }),
        
     `here ${i}`
     ]);console.log(piece.pos),
     
-    piece.onDrag(() => {
-        // Remove the object and re-add it, so it'll be drawn on top
-        readd(piece);
-    });
 
-    piece.onDragUpdate(() => {
-        setCursor("move");
-    });
+
+   
 piece.onCollide(`here ${i+100}`, (a) => {
+      debug.log(completedp ++);
       piece.onHover(() => {
       piece.color = rgb(30, 202, 96);})
       piece.onHoverEnd(() => {
-      piece.color = rgb(110, 109, 109);})
+      piece.color = rgb(190, 189, 189);})
       
+      if(completedp > 2 ){go("win");}
+
 });
 piece.onCollideEnd(`here ${i+100}`, (a) => {
+      debug.log(completedp -- );
       piece.onHover(() => {
       piece.color = rgb(110, 109, 109);})
       piece.onHoverEnd(() => {
@@ -222,7 +216,7 @@ for (let i = 1; i <= 24; i++) {
         k.sprite(`${100+i}`),
    
         k.scale(0.4),
-        k.pos((i - 1) % 1* 100,Math.floor((i - 1) / 2)* 100 ),
+        k.pos((i - 1) % 1* 100,Math.floor((i - 1) / 2)* 50),
         drag(),
        
        area({ isSensor: true }),
@@ -241,3 +235,35 @@ for (let i = 1; i <= 24; i++) {
 
 }
 
+});go("start");
+
+
+scene("win", () => {
+  loadSprite("background", "src/assets/Group 1-2.png")
+
+  add(
+  [sprite("background"),k.pos(420,201),k.scale(0.4)]) 
+  add([
+        text(`You have completed the puzzle`, {
+            width: width(),
+        }),
+        pos(410,80),
+    ]);
+    add([
+        text(`Press any key to play again`, {
+            width: width(),
+        }),
+        pos(430,644),
+    ]);
+add([
+    rect(width(), height()),
+    layer("bg"),
+    color(rgb(0, 0, 0)),
+     opacity(0.9)
+])
+
+
+
+
+    onKeyPress(()=>{go("start")});
+});
