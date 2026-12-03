@@ -140,7 +140,7 @@ onUpdate(() => setCursor("default"));
 
 // }
 const posarray = [
-  {num : 101, x : 428 , y : 201},
+  {num : 101, x : 428 , y : 199},
   {num : 102, x : 428 , y : 281},
   {num : 103, x : 428 , y : 382},
   {num : 104, x : 428 , y : 508},
@@ -155,15 +155,15 @@ const posarray = [
   {num : 1013, x : 735 , y : 200},
   {num : 1014, x : 735 , y : 280},
   {num : 1015, x : 713 , y : 383},
-  {num : 1016, x : 715 , y : 507},
+  {num : 1016, x : 713 , y : 507},
   {num : 1017, x : 837 , y : 200},
   {num : 1018, x : 837 , y : 280},
   {num : 1019, x : 837 , y : 382},
   {num : 1020, x : 815 , y : 485},
-  {num : 1021, x : 940 , y : 200},
+  {num : 1021, x : 940 , y : 198},
   {num : 1022, x : 917 , y : 302},
   {num : 1023, x : 917 , y : 383},
-  {num : 1024, x : 940 , y : 508},
+  {num : 1024, x : 940 , y : 509},
 ]
 
 let completedp = 1;
@@ -172,8 +172,9 @@ for (let i = 1; i <= 24; i++) {
 
    const piece =  k.add([
         k.sprite(`${i}`),
-        k.color(rgb(139, 139, 139)),
+        k.color(rgb(0, 0, 0)),
         k.scale(0.4),
+        opacity(0.9),
         
         k.pos(posarray[i-1].x,posarray[i-1].y),
        area({ cursor: "pointer" }),
@@ -185,21 +186,21 @@ for (let i = 1; i <= 24; i++) {
 
    
 piece.onCollide(`here ${i+100}`, (a) => {
-      debug.log(completedp ++);
+      completedp ++;
       piece.onHover(() => {
       piece.color = rgb(30, 202, 96);})
       piece.onHoverEnd(() => {
-      piece.color = rgb(190, 189, 189);})
+      piece.color = rgb(0, 0, 0);})
       
-      if(completedp > 2 ){go("win");}
+      if(completedp > 24 ){go("win");}
 
 });
 piece.onCollideEnd(`here ${i+100}`, (a) => {
-      debug.log(completedp -- );
+      completedp -- ;
       piece.onHover(() => {
-      piece.color = rgb(110, 109, 109);})
+      piece.color = rgb(0, 0, 0);})
       piece.onHoverEnd(() => {
-      piece.color = rgb(110, 109, 109);})
+      piece.color = rgb(0, 0, 0);})
       
 });
 
